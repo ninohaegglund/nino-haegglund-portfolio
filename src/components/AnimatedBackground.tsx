@@ -2,7 +2,30 @@ import { useEffect, useRef, useState } from 'react';
 
 const AnimatedBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const backgroundRef = useRef<HTMLDivElement | null>(null);
   const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+
+    const updateScrollColor = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+        backgroundRef.current?.style.setProperty('--scroll-hue', `${Math.min(1, Math.max(0, progress)) * 110}deg`);
+      });
+    };
+
+    updateScrollColor();
+    window.addEventListener('scroll', updateScrollColor, { passive: true });
+    window.addEventListener('resize', updateScrollColor);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', updateScrollColor);
+      window.removeEventListener('resize', updateScrollColor);
+    };
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,23 +122,25 @@ const AnimatedBackground = () => {
   }, [enabled]);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div ref={backgroundRef} className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
       {/* Base warm gradient */}
-      <div className="absolute inset-0 bg-gradient-warm" />
+      <div className="absolute inset-0 bg-gradient-warm animated-background__base" />
 
       {/* Soft floating blobs */}
-      <div
-        className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-60 blur-3xl animate-float-slow"
-        style={{ background: 'radial-gradient(circle, hsl(28 60% 85% / 0.7), transparent 70%)' }}
-      />
-      <div
-        className="absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full opacity-50 blur-3xl animate-drift"
-        style={{ background: 'radial-gradient(circle, hsl(16 60% 82% / 0.55), transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-0 left-1/4 w-[34rem] h-[34rem] rounded-full opacity-40 blur-3xl animate-float"
-        style={{ background: 'radial-gradient(circle, hsl(38 65% 84% / 0.55), transparent 70%)' }}
-      />
+      <div className="absolute inset-0 animated-background__blobs">
+        <div
+          className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-60 blur-3xl animate-float-slow"
+          style={{ background: 'radial-gradient(circle, hsl(28 60% 85% / 0.7), transparent 70%)' }}
+        />
+        <div
+          className="absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full opacity-50 blur-3xl animate-drift"
+          style={{ background: 'radial-gradient(circle, hsl(16 60% 82% / 0.55), transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-0 left-1/4 w-[34rem] h-[34rem] rounded-full opacity-40 blur-3xl animate-float"
+          style={{ background: 'radial-gradient(circle, hsl(38 65% 84% / 0.55), transparent 70%)' }}
+        />
+      </div>
 
       {/* Ambient drifting dust (canvas) */}
       {enabled && (

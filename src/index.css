@@ -123,6 +123,17 @@
     background:
       linear-gradient(180deg, transparent 0%, hsl(28 12% 13% / 0.6) 12%, hsl(28 12% 13% / 0.6) 88%, transparent 100%);
   }
+
+  .dark .animated-background__base {
+    filter: hue-rotate(var(--scroll-hue, 0deg));
+    transition: filter 400ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dark .animated-background__base {
+      transition: none;
+    }
+  }
 }
 
 @layer base {
