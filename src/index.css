@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -70,58 +70,58 @@
   }
 
   .dark {
-    --background: 28 12% 9%;
-    --foreground: 36 28% 94%;
+    --background: 256 26% 6%;
+    --foreground: 36 28% 95%;
 
-    --card: 28 12% 12%;
-    --card-foreground: 36 28% 94%;
+    --card: 256 20% 10%;
+    --card-foreground: 36 28% 95%;
 
-    --popover: 28 12% 12%;
-    --popover-foreground: 36 28% 94%;
+    --popover: 256 20% 10%;
+    --popover-foreground: 36 28% 95%;
 
-    --primary: 18 60% 64%;
-    --primary-foreground: 28 12% 9%;
+    --primary: 24 85% 70%;
+    --primary-foreground: 256 26% 7%;
 
-    --secondary: 28 10% 17%;
-    --secondary-foreground: 36 28% 94%;
+    --secondary: 256 16% 15%;
+    --secondary-foreground: 36 28% 95%;
 
-    --muted: 28 10% 17%;
-    --muted-foreground: 32 16% 74%;
+    --muted: 256 16% 15%;
+    --muted-foreground: 255 12% 72%;
 
-    --accent: 28 14% 22%;
-    --accent-foreground: 36 28% 94%;
+    --accent: 264 24% 18%;
+    --accent-foreground: 36 28% 95%;
 
     --destructive: 4 62% 52%;
     --destructive-foreground: 36 28% 94%;
 
-    --border: 28 10% 24%;
-    --input: 28 10% 24%;
-    --ring: 18 60% 64%;
+    --border: 258 16% 20%;
+    --input: 258 16% 20%;
+    --ring: 24 85% 70%;
 
-    --gradient-warm: radial-gradient(at 20% 10%, hsl(28 30% 18% / 0.55) 0px, transparent 50%),
-                     radial-gradient(at 80% 0%, hsl(38 30% 16% / 0.45) 0px, transparent 50%),
-                     radial-gradient(at 70% 90%, hsl(16 30% 16% / 0.45) 0px, transparent 50%),
-                     linear-gradient(180deg, hsl(28 12% 9%) 0%, hsl(28 12% 11%) 100%);
-    --gradient-card: linear-gradient(160deg, hsl(28 12% 13%) 0%, hsl(28 12% 11%) 100%);
-    --gradient-text: linear-gradient(135deg, hsl(18 70% 70%) 0%, hsl(28 55% 72%) 100%);
+    --gradient-warm: radial-gradient(at 18% 12%, hsl(268 42% 18% / 0.55) 0px, transparent 52%),
+                     radial-gradient(at 82% 8%, hsl(24 55% 20% / 0.42) 0px, transparent 50%),
+                     radial-gradient(at 65% 88%, hsl(268 38% 14% / 0.45) 0px, transparent 55%),
+                     linear-gradient(180deg, hsl(256 28% 5%) 0%, hsl(254 24% 8%) 100%);
+    --gradient-card: linear-gradient(160deg, hsl(256 20% 12%) 0%, hsl(256 22% 9%) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(28 92% 78%) 0%, hsl(18 82% 68%) 55%, hsl(275 75% 80%) 100%);
 
-    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.35), 0 8px 24px -8px hsl(0 0% 0% / 0.5);
-    --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.03), 0 12px 40px -16px hsl(0 0% 0% / 0.55);
-    --shadow-elevated: 0 20px 60px -24px hsl(0 0% 0% / 0.7);
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.4), 0 8px 24px -8px hsl(0 0% 0% / 0.55);
+    --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.05), 0 14px 42px -16px hsl(0 0% 0% / 0.65);
+    --shadow-elevated: 0 22px 64px -24px hsl(0 0% 0% / 0.78);
 
-    --sidebar-background: 28 12% 12%;
-    --sidebar-foreground: 36 28% 94%;
-    --sidebar-primary: 18 60% 64%;
-    --sidebar-primary-foreground: 28 12% 9%;
-    --sidebar-accent: 28 10% 17%;
-    --sidebar-accent-foreground: 36 28% 94%;
-    --sidebar-border: 28 10% 24%;
-    --sidebar-ring: 18 60% 64%;
+    --sidebar-background: 256 20% 10%;
+    --sidebar-foreground: 36 28% 95%;
+    --sidebar-primary: 24 85% 70%;
+    --sidebar-primary-foreground: 256 26% 7%;
+    --sidebar-accent: 256 16% 15%;
+    --sidebar-accent-foreground: 36 28% 95%;
+    --sidebar-border: 258 16% 20%;
+    --sidebar-ring: 24 85% 70%;
   }
 
   .dark .section-alt {
     background:
-      linear-gradient(180deg, transparent 0%, hsl(28 12% 13% / 0.6) 12%, hsl(28 12% 13% / 0.6) 88%, transparent 100%);
+      linear-gradient(180deg, transparent 0%, hsl(256 22% 9% / 0.65) 12%, hsl(256 22% 9% / 0.65) 88%, transparent 100%);
   }
 
   .dark .animated-background__base {

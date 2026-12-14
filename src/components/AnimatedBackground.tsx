@@ -13,7 +13,7 @@ const AnimatedBackground = () => {
       raf = requestAnimationFrame(() => {
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-        backgroundRef.current?.style.setProperty('--scroll-hue', `${Math.min(1, Math.max(0, progress)) * 110}deg`);
+        backgroundRef.current?.style.setProperty('--scroll-hue', `${Math.min(1, Math.max(0, progress)) * 35}deg`);
       });
     };
 
@@ -129,16 +129,16 @@ const AnimatedBackground = () => {
       {/* Soft floating blobs */}
       <div className="absolute inset-0 animated-background__blobs">
         <div
-          className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-60 blur-3xl animate-float-slow"
-          style={{ background: 'radial-gradient(circle, hsl(28 60% 85% / 0.7), transparent 70%)' }}
+          className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-55 dark:opacity-30 blur-3xl animate-float-slow"
+          style={{ background: 'radial-gradient(circle, hsl(268 60% 65% / 0.35), transparent 70%)' }}
         />
         <div
-          className="absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full opacity-50 blur-3xl animate-drift"
-          style={{ background: 'radial-gradient(circle, hsl(16 60% 82% / 0.55), transparent 70%)' }}
+          className="absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full opacity-45 dark:opacity-25 blur-3xl animate-drift"
+          style={{ background: 'radial-gradient(circle, hsl(24 80% 65% / 0.32), transparent 70%)' }}
         />
         <div
-          className="absolute bottom-0 left-1/4 w-[34rem] h-[34rem] rounded-full opacity-40 blur-3xl animate-float"
-          style={{ background: 'radial-gradient(circle, hsl(38 65% 84% / 0.55), transparent 70%)' }}
+          className="absolute bottom-0 left-1/4 w-[34rem] h-[34rem] rounded-full opacity-40 dark:opacity-20 blur-3xl animate-float"
+          style={{ background: 'radial-gradient(circle, hsl(38 65% 74% / 0.3), transparent 70%)' }}
         />
       </div>
 
